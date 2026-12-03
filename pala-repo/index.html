@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Pala Repo: tweaks for jailbroken iPhones. Add it to Sileo, Zebra, Cydia or Installer." />
+    <title>Pala Repo</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="assets/icon-512.png" />
+    <link rel="preload" as="image" href="assets/bg-desktop.jpg" media="(orientation: landscape)" />
+    <link rel="preload" as="image" href="assets/bg-mobile.jpg" media="(orientation: portrait)" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/home.css" />
+    <noscript>
+      <style>
+        .nav-pill { width: min(calc(100vw - 32px - 66px), 560px); }
+        .nav-links, .nav-orb, .reveal { opacity: 1; transform: none; filter: none; }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="nav-pill glass" data-glass data-glass-blur="4">
+        <a class="brand" href="#top" aria-label="Pala Repo">
+          <img src="assets/icon-512.png" alt="" width="34" height="34" />
+          <span>Pala Repo</span>
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#top">Repo</a>
+          <a href="#tweaks">Tweaks</a>
+        </nav>
+      </div>
+
+      <button type="button" id="orb" class="nav-orb glass" data-glass data-glass-blur="3" aria-label="Add repo to a package manager" aria-haspopup="menu" aria-expanded="false" aria-controls="morph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      </button>
+    </header>
+
+    <div id="morph-scrim" class="morph-scrim" aria-hidden="true"></div>
+
+    <div id="morph" class="morph glass" data-glass data-glass-blur="5" data-glass-specular="0.6" role="menu" aria-label="Add repo to" aria-hidden="true">
+      <svg id="morph-rim" class="morph-rim" aria-hidden="true"><defs><linearGradient id="rimgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient></defs><path d="" fill="none" stroke="url(#rimgrad)" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <div class="morph-inner">
+        <div class="morph-head">
+          <span>Add repo to</span>
+          <button type="button" id="morph-close" class="morph-close" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+        </div>
+        <ul class="morph-list">
+          <li><a id="add-sileo" class="morph-item" role="menuitem" href="#"><span class="chip sileo">S</span>Sileo<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></li>
+          <li><a id="add-zebra" class="morph-item" role="menuitem" href="#"><span class="chip zebra">Z</span>Zebra<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></li>
+          <li><a id="add-cydia" class="morph-item" role="menuitem" href="#"><span class="chip cydia">C</span>Cydia<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></li>
+          <li><a id="add-installer" class="morph-item" role="menuitem" href="#"><span class="chip installer">I</span>Installer<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="welcome">
+        <div class="fade">
+          <div class="hero-card glass glass-card reveal" data-glass data-glass-blur="6" style="--d: 250">
+            <div class="hero-top">
+              <img class="hero-icon" src="assets/icon-512.png" alt="" width="52" height="52" />
+              <span class="hero-label">APT repository</span>
+            </div>
+            <h1 id="welcome"><span class="lite">Welcome to</span><span class="bold">Pala Repo</span></h1>
+            <div class="hero-bottom">
+              <p class="hero-sub">Here is the repo link if you want to share</p>
+              <div class="url-bar">
+                <code id="repo-url">https://…</code>
+                <button type="button" id="copy-url" class="copy-btn">Copy</button>
+              </div>
+              <p class="hero-works">Sileo · Zebra · Cydia · Installer</p>
+              <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tweaks" aria-labelledby="tweaks-title">
+        <div class="fade">
+          <div class="section-head reveal">
+            <h2 id="tweaks-title">Tweaks</h2>
+            <span id="tweak-count"></span>
+          </div>
+        </div>
+        <div id="tweak-list" class="tweak-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Pala Repo · Made with a shovel and a lot of coffee.</p>
+    </footer>
+
+    <script src="assets/glass.js"></script>
+    <script src="assets/home.js"></script>
+  </body>
+</html>

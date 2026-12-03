@@ -1,0 +1,7 @@
+{
+  "descripcion": "Texto largo para la depiction. Acepta **negrita**, *cursiva*, `código`, [enlaces](https://ejemplo.com) y listas:\n- Opción uno\n- Opción dos",
+  "compatible": "iOS 15 – 17",
+  "cambios": [
+    { "version": "1.0.0", "notas": ["Primera versión"] }
+  ]
+}

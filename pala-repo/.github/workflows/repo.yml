@@ -1,0 +1,57 @@
+name: Actualizar y publicar repo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Instalar zstd (para .deb rootless)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq zstd
+
+      - name: Generar Packages, Release y depictions
+        env:
+          REPO_URL: ${{ steps.pages.outputs.base_url }}/
+        run: python3 scripts/generar_repo.py
+
+      - name: Guardar índices generados en el repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Packages Packages.gz Packages.bz2 Packages.xz Release sileo-featured.json depictions/native
+          if git diff --cached --quiet; then
+            echo "Sin cambios en los índices."
+          else
+            git commit -m "Actualizar índices del repo [skip ci]"
+            git push
+          fi
+
+      - name: Subir sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Publicar en GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
