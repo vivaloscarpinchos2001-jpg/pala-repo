@@ -523,7 +523,6 @@
   function boot() {
     setupLinks();
     renderTweaks();
-    linkPackages();
     setupReveal();
     setupPointerGlow();
     setupMorph();
