@@ -95,30 +95,6 @@
     }).filter(function (f) { return f.Package; });
   }
 
-  // When the .debs exist, link each card to its depiction.
-  function linkPackages() {
-    fetch("Packages", { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw 0; return r.text(); })
-      .then(function (text) {
-        var pkgs = parsePackages(text);
-        TWEAKS.forEach(function (t) {
-          var key = t.id.toLowerCase();
-          var match = pkgs.filter(function (p) {
-            return (p.Name || p.Package).toLowerCase().replace(/\s+/g, "") === key || p.Package.toLowerCase().indexOf(key) > -1;
-          }).pop();
-          if (!match) return;
-          var card = document.querySelector('.tweak[data-id="' + t.id + '"]');
-          if (!card) return;
-          var a = document.createElement("a");
-          a.className = "tweak-open";
-          a.href = "depictions/web/?p=" + encodeURIComponent(match.Package);
-          a.textContent = "Open · v" + match.Version;
-          card.appendChild(a);
-        });
-      })
-      .catch(function () { /* no Packages yet — cards stay as they are */ });
-  }
-
   /* ───────── Scroll reveal ───────── */
 
   function setupReveal() {
