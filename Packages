@@ -1,0 +1,18 @@
+Package: com.pala.blursearch
+Version: 1.1.48-2+debug
+Architecture: iphoneos-arm64
+Maintainer: Pala
+Installed-Size: 1448
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 15.0)
+Filename: debs/com.pala.blursearch_1.1.48-2+debug_iphoneos-arm64(1).deb
+Size: 348804
+MD5sum: 72f3599f0d3d0e9f18513b30981c5f98
+SHA1: 5f3f55cbf6feda99c8186c7410c20e455acdfa8a
+SHA256: c0e522ff78589e15b4bb8fecc3e89af3c2b968aa4fa62d79a49506fefd917c84
+Section: Tweaks
+Description: iOS 26 Liquid Glass search bar, switches and sliders for Settings (Metal shader, light/dark, merge animation)
+Tag: purpose::extension
+Author: Pala
+License: Proprietary (all rights reserved) - see /usr/share/doc/com.pala.blursearch/NOTICE
+Name: BlurSearch
+
