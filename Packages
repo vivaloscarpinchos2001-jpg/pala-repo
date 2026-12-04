@@ -1,3 +1,35 @@
+Package: com.pala.18ls
+Version: 1.5.8-1+debug
+Architecture: iphoneos-arm64
+Maintainer: Pala
+Installed-Size: 620
+Depends: mobilesubstrate, preferenceloader
+Filename: debs/com.pala.18ls_1.5.8-1+debug_iphoneos-arm64.deb
+Size: 118266
+MD5sum: d0683bf7f536a71f2d2e21206e20e511
+SHA1: 5cb1b6ea0a33e6747ab75dde841bfe23f87e1d38
+SHA256: fe08a4688ae2989d2677c1e5f4a7b8440637e7a60a430648b67dc20266bf49b8
+Section: Tweaks
+Description: ios 18 clock customization for iOS 16
+Author: Pala
+Name: 18LS
+
+Package: com.pala.bigquickactions
+Version: 0.0.14
+Architecture: iphoneos-arm64
+Maintainer: Pala
+Installed-Size: 448
+Depends: mobilesubstrate, firmware (>= 16.0), preferenceloader
+Filename: debs/com.pala.bigquickactions_0.0.14_iphoneos-arm64.deb
+Size: 41664
+MD5sum: 45873f37e745181f70b23906af71f0b1
+SHA1: 070ac8d3553bbc6dffdb13723d49f3e78c818f0d
+SHA256: fb36f086efdf650ba39b817bee4620dba554cfaf2b71c54a47738ef214e73a33
+Section: Tweaks
+Description: Quick action size toggle and SF symbol styling
+Author: Pala
+Name: BigQuickActions
+
 Package: com.pala.blursearch
 Version: 1.1.48-2+debug
 Architecture: iphoneos-arm64
