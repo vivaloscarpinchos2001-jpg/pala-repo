@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#000000" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Pala Repo: tweaks for jailbroken iPhones. Add it to Sileo, Zebra, Cydia or Installer." />
+    <meta name="description" content="Pala Repo: tweaks for jailbroken iPhones. Add it to Sileo, Zebra or Cydia." />
     <title>Pala Repo</title>
     <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="apple-touch-icon" href="assets/icon-512.png" />
@@ -54,18 +54,16 @@
           </button>
         </div>
         <ul class="morph-list">
-          <li><a id="add-sileo" class="morph-item" role="menuitem" href="#"><span class="chip sileo">S</span>Sileo<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></li>
-          <li><a id="add-zebra" class="morph-item" role="menuitem" href="#"><span class="chip zebra">Z</span>Zebra<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></li>
-          <li><a id="add-cydia" class="morph-item" role="menuitem" href="#"><span class="chip cydia">C</span>Cydia<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></li>
-          <li><a id="add-installer" class="morph-item" role="menuitem" href="#"><span class="chip installer">I</span>Installer<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></li>
+          <li><a id="add-sileo" class="morph-item" role="menuitem" href="#"><span class="chip sileo">S<img src="assets/icons/sileo.png" alt="" width="36" height="36" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()" /></span>Sileo<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></li>
+          <li><a id="add-zebra" class="morph-item" role="menuitem" href="#"><span class="chip zebra">Z<img src="assets/icons/zebra.png" alt="" width="36" height="36" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()" /></span>Zebra<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></li>
+          <li><a id="add-cydia" class="morph-item" role="menuitem" href="#"><span class="chip cydia">C<img src="assets/icons/cydia.png" alt="" width="36" height="36" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()" /></span>Cydia<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></li>
         </ul>
       </div>
     </div>
 
     <main id="top">
       <section class="hero" aria-labelledby="welcome">
-        <div class="fade">
-          <div class="hero-card glass glass-card reveal" data-glass data-glass-blur="6" style="--d: 250">
+        <div class="hero-card glass glass-card reveal" data-glass data-glass-blur="6" style="--d: 250">
             <div class="hero-top">
               <img class="hero-icon" src="assets/icon-512.png" alt="" width="52" height="52" />
               <span class="hero-label">APT repository</span>
@@ -77,26 +75,23 @@
                 <code id="repo-url">https://…</code>
                 <button type="button" id="copy-url" class="copy-btn">Copy</button>
               </div>
-              <p class="hero-works">Sileo · Zebra · Cydia · Installer</p>
+              <p class="hero-works">Sileo · Zebra · Cydia</p>
               <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
             </div>
           </div>
-        </div>
       </section>
 
       <section id="tweaks" aria-labelledby="tweaks-title">
-        <div class="fade">
-          <div class="section-head reveal">
-            <h2 id="tweaks-title">Tweaks</h2>
-            <span id="tweak-count"></span>
-          </div>
+        <div class="section-head reveal">
+          <h2 id="tweaks-title">Tweaks</h2>
+          <span id="tweak-count"></span>
         </div>
         <div id="tweak-list" class="tweak-list"></div>
       </section>
     </main>
 
     <footer class="footer">
-      <p>Pala Repo · Made with a shovel and a lot of coffee.</p>
+      <p lang="es">Pala Repo · Hecho desde 0 con una pala.</p>
     </footer>
 
     <script src="assets/glass.js"></script>
