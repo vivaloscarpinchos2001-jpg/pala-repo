@@ -413,6 +413,8 @@ button {
 }
 
 .morph-item .chip {
+  position: relative;
+  overflow: hidden;
   width: 36px;
   height: 36px;
   flex: none;
@@ -425,10 +427,24 @@ button {
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 3px 10px rgba(0, 0, 0, 0.35);
 }
 
+/* real app icon (assets/icons/*.png) covers the lettered fallback when it loads */
+.chip img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chip.has-img {
+  background: none;
+  color: transparent;
+  text-shadow: none;
+}
+
 .chip.sileo { background: linear-gradient(160deg, #8b7bff, #4a38d8); }
 .chip.zebra { background: repeating-linear-gradient(135deg, #f4f4f4 0 5px, #151515 5px 10px); color: #000; text-shadow: 0 0 6px #fff; }
 .chip.cydia { background: linear-gradient(160deg, #d9a15b, #8a5224); }
-.chip.installer { background: linear-gradient(160deg, #35b6ff, #0a63d8); }
 
 .morph-item .go {
   margin-left: auto;
@@ -604,9 +620,9 @@ main {
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 6px 18px -4px rgba(17, 163, 90, 0.8);
 }
 
-/* scroll fade wrapper: items dissolve as they leave through the top (JS sets opacity/transform) */
-.fade {
-  will-change: opacity;
+/* while the scroll fade drives opacity / translate / scale, the reveal transition must not lag behind it */
+.reveal.fading {
+  transition: none;
 }
 
 /* tweaks */

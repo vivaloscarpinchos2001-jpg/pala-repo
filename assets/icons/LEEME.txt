@@ -1,0 +1,2 @@
+sileo.png y cydia.png: iconos reales.
+zebra.png: opcional. Si no existe, el menu muestra el chip rayado con la Z.

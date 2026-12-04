@@ -205,12 +205,69 @@
     [blur, dispImg, disp, sat, specImg, ct, mix].forEach(function (n) { filter.appendChild(n); });
     ensureDefs().appendChild(filter);
 
-    return { id: id, filter: filter, dispImg: dispImg, disp: disp, specImg: specImg, w: 0, h: 0, r: -1, last: 0, timer: 0, opts: opts };
+    return { id: id, filter: filter, dispImg: dispImg, disp: disp, specImg: specImg, w: 0, h: 0, r: -1, last: 0, timer: 0, opts: opts, baked: null, x: 0, y: 0, paused: false, manual: false };
+  }
+
+  // Maps are baked once per (size, radius) and cached, so re-applying them is instant.
+  var bakeCache = {};
+  var bakeKeys = [];
+
+  function warm(url) {
+    try {
+      var im = new Image();
+      im.src = url;
+      if (im.decode) im.decode().catch(function () {});
+    } catch (e) { /* ignore */ }
+  }
+
+  function bake(w, h, r, bezelOpt) {
+    var bezel = bezelOpt || Math.max(8, Math.min(26, Math.round(Math.min(w, h) * 0.3)));
+    bezel = Math.min(bezel, Math.max(4, r));
+    var key = w + "|" + h + "|" + r + "|" + bezel;
+    if (bakeCache[key]) return bakeCache[key];
+    var prof = profile(100, bezel, 1.5, 128);
+    var maxDisp = 0;
+    for (var i = 0; i < prof.length; i++) maxDisp = Math.max(maxDisp, Math.abs(prof[i]));
+    var out = {
+      w: w,
+      h: h,
+      maxDisp: maxDisp,
+      disp: toURL(displacementMap(w, h, r, bezel, maxDisp || 1, prof)),
+      spec: toURL(specularMap(w, h, r)),
+    };
+    bakeCache[key] = out;
+    bakeKeys.push(key);
+    if (bakeKeys.length > 8) delete bakeCache[bakeKeys.shift()];
+    warm(out.disp);
+    warm(out.spec);
+    return out;
+  }
+
+  // Push baked maps into the filter (only touches the DOM for what changed).
+  function apply(inst, b, x, y) {
+    if (inst.baked !== b) {
+      inst.dispImg.setAttribute("width", b.w);
+      inst.dispImg.setAttribute("height", b.h);
+      inst.specImg.setAttribute("width", b.w);
+      inst.specImg.setAttribute("height", b.h);
+      inst.dispImg.setAttribute("href", b.disp);
+      inst.specImg.setAttribute("href", b.spec);
+      inst.disp.setAttribute("scale", (b.maxDisp * inst.opts.scale).toFixed(2));
+      inst.baked = b;
+    }
+    if (inst.x !== x || inst.y !== y) {
+      inst.dispImg.setAttribute("x", x);
+      inst.dispImg.setAttribute("y", y);
+      inst.specImg.setAttribute("x", x);
+      inst.specImg.setAttribute("y", y);
+      inst.x = x;
+      inst.y = y;
+    }
   }
 
   function update(el) {
     var inst = instances.get(el);
-    if (!inst || inst.paused) return;
+    if (!inst || inst.paused || inst.manual) return;
     var w = Math.round(el.offsetWidth);
     var h = Math.round(el.offsetHeight);
     if (w < 12 || h < 12 || w * h > 1100000) return;
@@ -220,20 +277,7 @@
     inst.w = w;
     inst.h = h;
     inst.r = r;
-
-    var bezel = inst.opts.bezel || Math.max(8, Math.min(26, Math.round(Math.min(w, h) * 0.3)));
-    bezel = Math.min(bezel, Math.max(4, r));
-    var prof = profile(100, bezel, 1.5, 128);
-    var maxDisp = 0;
-    for (var i = 0; i < prof.length; i++) maxDisp = Math.max(maxDisp, Math.abs(prof[i]));
-
-    inst.dispImg.setAttribute("width", w);
-    inst.dispImg.setAttribute("height", h);
-    inst.specImg.setAttribute("width", w);
-    inst.specImg.setAttribute("height", h);
-    inst.dispImg.setAttribute("href", toURL(displacementMap(w, h, r, bezel, maxDisp || 1, prof)));
-    inst.specImg.setAttribute("href", toURL(specularMap(w, h, r)));
-    inst.disp.setAttribute("scale", (maxDisp * inst.opts.scale).toFixed(2));
+    apply(inst, bake(w, h, r, inst.opts.bezel), 0, 0);
   }
 
   // Leading + trailing throttle so animated sizes stay cheap.
@@ -284,13 +328,41 @@
 
   function resume(el) {
     var inst = instances.get(el);
-    if (!inst || !inst.paused) return;
+    if (!inst || (!inst.paused && !inst.manual)) return;
     inst.paused = false;
+    inst.manual = false;
     inst.w = 0;
     update(el);
     el.classList.add("lg-fx");
     el.style.backdropFilter = "url(#" + inst.id + ")";
     el.style.webkitBackdropFilter = "url(#" + inst.id + ")";
+  }
+
+
+  // Morph mode: while the element's box is animating (clip-path teardrop), the glass stays ON the whole
+  // time. The maps are baked for the FINAL size and offset so they sit where the final panel will be;
+  // the refraction rim then "arrives" as the shape grows into it, and there is no blur -> glass swap at the end.
+  function morphBegin(el, w, h, r) {
+    var inst = instances.get(el);
+    if (!inst || !w || !h) return;
+    clearTimeout(inst.timer);
+    inst.manual = true;
+    inst.paused = false;
+    apply(inst, bake(Math.round(w), Math.round(h), Math.round(r), inst.opts.bezel), inst.x, inst.y);
+    el.classList.add("lg-fx");
+    el.style.backdropFilter = "url(#" + inst.id + ")";
+    el.style.webkitBackdropFilter = "url(#" + inst.id + ")";
+  }
+
+  function morphMove(el, x, y) {
+    var inst = instances.get(el);
+    if (!inst || !inst.manual || !inst.baked) return;
+    apply(inst, inst.baked, Math.round(x), Math.round(y));
+  }
+
+  function prebake(w, h, r) {
+    if (!supported) return;
+    bake(Math.round(w), Math.round(h), Math.round(r));
   }
 
   function attachAll(root) {
@@ -303,5 +375,5 @@
     });
   }
 
-  window.PalaGlass = { supported: supported, attach: attach, attachAll: attachAll, refresh: update, pause: pause, resume: resume };
+  window.PalaGlass = { supported: supported, attach: attach, attachAll: attachAll, refresh: update, pause: pause, resume: resume, morphBegin: morphBegin, morphMove: morphMove, prebake: prebake };
 })();

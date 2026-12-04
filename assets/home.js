@@ -27,7 +27,6 @@
     $("#add-sileo").href = "sileo://source/" + repoUrl;
     $("#add-zebra").href = "zbra://sources/add/" + repoUrl;
     $("#add-cydia").href = "cydia://url/https://cydia.saurik.com/api/share#?source=" + encodeURIComponent(repoUrl);
-    $("#add-installer").href = "installer://add/repo=" + repoUrl;
 
     var btn = $("#copy-url");
     var status = $("#copy-status");
@@ -70,11 +69,11 @@
     var list = $("#tweak-list");
     list.innerHTML = TWEAKS.map(function (t, i) {
       return (
-        '<div class="fade"><article class="tweak glass glass-card reveal" data-glass data-glass-blur="6" data-id="' + esc(t.id) + '">' +
+        '<article class="tweak glass glass-card reveal" data-glass data-glass-blur="6" data-id="' + esc(t.id) + '">' +
         '<div class="tweak-meta"><span>' + esc(t.kicker) + '</span><b>' + String(i + 1).padStart(2, "0") + "</b></div>" +
         '<h3 class="tweak-name">' + esc(t.name) + "</h3>" +
         '<p class="tweak-desc">' + esc(t.desc) + "</p>" +
-        "</article></div>"
+        "</article>"
       );
     }).join("");
     $("#tweak-count").textContent = TWEAKS.length + (TWEAKS.length === 1 ? " tweak" : " tweaks");
@@ -320,6 +319,7 @@
       panel.style.width = nx * GRID + "px";
       panel.style.height = ny * GRID + "px";
       panel.style.clipPath = 'path("' + d + '")';
+      if (window.PalaGlass) window.PalaGlass.morphMove(panel, G.left - x0, G.top - y0);
       rimPath.setAttribute("d", d);
 
       // content rides on the platform: scaled with it, un-blurs once the glass exists
@@ -331,11 +331,12 @@
     }
 
     function enterMorph() {
+      // keep the Chromium glass on during the whole morph (maps are baked for the final menu size)
+      if (window.PalaGlass) window.PalaGlass.morphBegin(panel, G.W, G.H, 32);
       if (morphing) return;
       morphing = true;
       panel.classList.add("morphing");
       panel.classList.add("live");
-      if (window.PalaGlass) window.PalaGlass.pause(panel);
     }
 
     // plain rounded rect again (identical outline) so the refraction filter can be applied
@@ -493,9 +494,21 @@
       applyRest();
     });
     window.addEventListener("scroll", function () { if (isOpen) close(false); }, { passive: true });
+
+    // bake the menu's refraction maps while idle, so the first open is instant too
+    if (window.PalaGlass && window.PalaGlass.supported) {
+      setTimeout(function () {
+        if (isOpen || live) return;
+        var g = geom();
+        panel.classList.remove("live");
+        window.PalaGlass.prebake(g.W, g.H, 32);
+      }, 2500);
+    }
   }
 
-  /* ───────── Scroll fade: things leaving through the top dissolve, and come back going up ───────── */
+  /* ───────── Scroll fade: things leaving through the top dissolve, and come back going up ─────────
+     Applied on the glass element itself (opacity + individual translate/scale props). A wrapper with
+     opacity / will-change would be a backdrop root in Chromium and kill the glass of everything inside. */
 
   function setupScrollFade() {
     if (reduceMotion) return;
@@ -503,16 +516,23 @@
     var LINE = 96; // roughly under the top bar
     function update() {
       ticking = false;
-      document.querySelectorAll(".fade").forEach(function (el) {
+      document.querySelectorAll(".reveal.in").forEach(function (el) {
         var r = el.getBoundingClientRect();
         var h = Math.min(r.height, 320);
         var t = clamp((r.bottom - LINE) / h, 0, 1);
         t = t * t * (3 - 2 * t);
         if (t >= 0.999) {
-          if (el.style.opacity) { el.style.opacity = ""; el.style.transform = ""; }
+          if (el.classList.contains("fading")) {
+            el.classList.remove("fading");
+            el.style.opacity = "";
+            el.style.translate = "";
+            el.style.scale = "";
+          }
         } else {
+          el.classList.add("fading");
           el.style.opacity = t.toFixed(3);
-          el.style.transform = "translateY(" + ((1 - t) * -26).toFixed(1) + "px) scale(" + (0.97 + 0.03 * t).toFixed(4) + ")";
+          el.style.translate = "0 " + ((1 - t) * -26).toFixed(1) + "px";
+          el.style.scale = (0.97 + 0.03 * t).toFixed(4);
         }
       });
     }
@@ -534,7 +554,6 @@
     setupScrollFade();
     if (window.PalaGlass) {
       window.PalaGlass.attachAll();
-      window.PalaGlass.pause($("#morph"));       // resumed once the menu has settled
       window.PalaGlass.pause($(".nav-pill"));    // resumed once the intro width animation ends
     }
 
