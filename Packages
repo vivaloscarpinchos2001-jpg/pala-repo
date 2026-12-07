@@ -18,29 +18,29 @@ Package: com.pala.bigquickactions
 Version: 0.0.14
 Architecture: iphoneos-arm64
 Maintainer: Pala
-Installed-Size: 448
+Installed-Size: 416
 Depends: mobilesubstrate, firmware (>= 16.0), preferenceloader
 Filename: debs/com.pala.bigquickactions_0.0.14_iphoneos-arm64.deb
-Size: 41664
-MD5sum: 45873f37e745181f70b23906af71f0b1
-SHA1: 070ac8d3553bbc6dffdb13723d49f3e78c818f0d
-SHA256: fb36f086efdf650ba39b817bee4620dba554cfaf2b71c54a47738ef214e73a33
+Size: 38330
+MD5sum: 927224bf862294f768683b059eaf3d66
+SHA1: b51942a03f5ff6bc2cf7d6162f2e268bc11e91f5
+SHA256: df81ba6deac16482edb838e4aa2f67990aa785e8af2a64bd10d0f3ecafe0c9cb
 Section: Tweaks
 Description: Quick action size toggle and SF symbol styling
 Author: Pala
 Name: BigQuickActions
 
 Package: com.pala.blursearch
-Version: 1.1.48-2+debug
+Version: 1.1.50
 Architecture: iphoneos-arm64
 Maintainer: Pala
-Installed-Size: 1448
+Installed-Size: 1252
 Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 15.0)
-Filename: debs/com.pala.blursearch_1.1.48-2+debug_iphoneos-arm64(1).deb
-Size: 348804
-MD5sum: 72f3599f0d3d0e9f18513b30981c5f98
-SHA1: 5f3f55cbf6feda99c8186c7410c20e455acdfa8a
-SHA256: c0e522ff78589e15b4bb8fecc3e89af3c2b968aa4fa62d79a49506fefd917c84
+Filename: debs/com.pala.blursearch_1.1.50_iphoneos-arm64.deb
+Size: 214626
+MD5sum: 0f7390f6583b7623361d248d9350b7c7
+SHA1: d9cbd08945c062c81d602e8d168281dd843b3967
+SHA256: affe57467e2595af8e9dc48a949514f212b4e1e6b22b559aad3a25ac6705d422
 Section: Tweaks
 Description: iOS 26 Liquid Glass search bar, switches and sliders for Settings (Metal shader, light/dark, merge animation)
 Tag: purpose::extension
