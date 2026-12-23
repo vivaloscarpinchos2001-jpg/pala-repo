@@ -31,20 +31,52 @@ Author: Pala
 Name: BigQuickActions
 
 Package: com.pala.blursearch
-Version: 1.1.50
+Version: 1.1.59-1+debug
 Architecture: iphoneos-arm64
 Maintainer: Pala
-Installed-Size: 1252
+Installed-Size: 2668
 Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 15.0)
-Filename: debs/com.pala.blursearch_1.1.50_iphoneos-arm64.deb
-Size: 214626
-MD5sum: 0f7390f6583b7623361d248d9350b7c7
-SHA1: d9cbd08945c062c81d602e8d168281dd843b3967
-SHA256: affe57467e2595af8e9dc48a949514f212b4e1e6b22b559aad3a25ac6705d422
+Filename: debs/com.pala.blursearch_1.1.59-1+debug_iphoneos-arm64.deb
+Size: 1411662
+MD5sum: 8b84967bc074705a417b90ba3f9b9717
+SHA1: 1498a1dafd9afe5043a6ab5e57039c14dd3cb69c
+SHA256: d694a24c0d6ef0c87825e0ce2c075a852624ddb35bf0a9d2c8b6d33380affded
 Section: Tweaks
 Description: iOS 26 Liquid Glass search bar, switches and sliders for Settings (Metal shader, light/dark, merge animation)
 Tag: purpose::extension
 Author: Pala
 License: Proprietary (all rights reserved) - see /usr/share/doc/com.pala.blursearch/NOTICE
 Name: BlurSearch
+
+Package: com.pala.photos27
+Version: 1.0.2
+Architecture: iphoneos-arm64
+Maintainer: Pala
+Installed-Size: 1436
+Depends: firmware (>= 15.0), mobilesubstrate
+Filename: debs/com.pala.photos27_1.0.2_iphoneos-arm64.deb
+Size: 267042
+MD5sum: ba4494d59338d247603c7b370f305ee7
+SHA1: 85bb3f8d59c0e6af169d2fc9f8d5d4a33e7af2e5
+SHA256: 70bce85478a976526d24d7c236c0398f053c5d9036d81cb5c7ad797e228aab83
+Section: Tweaks
+Description: La interfaz de Fotos de iOS 27, con vidrio liquido en Metal, para iOS 15 a 17
+Author: Pala
+Name: Photos 27
+
+Package: com.pala.safari27
+Version: 2.1.0-1+debug
+Architecture: iphoneos-arm64
+Maintainer: Pala
+Installed-Size: 1516
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 16.0)
+Filename: debs/com.pala.safari27_2.1.0-1+debug_iphoneos-arm64.deb
+Size: 331162
+MD5sum: 818d57add81957b1bd54ee35473685cf
+SHA1: 2968e7bd7e984db85f67d2d242d5031f4836552b
+SHA256: cd6e7a02733477a44be1f2b1f41079dfde9caa50fc3efdd7ce535fbc7b069016
+Section: Tweaks
+Description: Safari de iOS 27 (busqueda compacta / abajo / arriba) para iOS 16 rootless, con Liquid Glass propio en Metal.
+Author: Pala
+Name: Safari27
 
