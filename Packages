@@ -49,32 +49,32 @@ License: Proprietary (all rights reserved) - see /usr/share/doc/com.pala.blursea
 Name: BlurSearch
 
 Package: com.pala.photos27
-Version: 1.0.2
+Version: 1.0.3
 Architecture: iphoneos-arm64
 Maintainer: Pala
-Installed-Size: 1436
+Installed-Size: 1700
 Depends: firmware (>= 15.0), mobilesubstrate
-Filename: debs/com.pala.photos27_1.0.2_iphoneos-arm64.deb
-Size: 267042
-MD5sum: ba4494d59338d247603c7b370f305ee7
-SHA1: 85bb3f8d59c0e6af169d2fc9f8d5d4a33e7af2e5
-SHA256: 70bce85478a976526d24d7c236c0398f053c5d9036d81cb5c7ad797e228aab83
+Filename: debs/com.pala.photos27_1.0.3_iphoneos-arm64.deb
+Size: 310692
+MD5sum: 420fa586c438ca6444a48127218fb818
+SHA1: c1df2318c930dd0bd98e1bf6686542dccdf0aac1
+SHA256: 8aa2945154e73b7f5261701067951f14998acc1d0607cf10168d3c28170e515a
 Section: Tweaks
 Description: La interfaz de Fotos de iOS 27, con vidrio liquido en Metal, para iOS 15 a 17
 Author: Pala
 Name: Photos 27
 
 Package: com.pala.safari27
-Version: 2.1.0-1+debug
+Version: 2.5.0
 Architecture: iphoneos-arm64
 Maintainer: Pala
-Installed-Size: 1516
+Installed-Size: 1404
 Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 16.0)
-Filename: debs/com.pala.safari27_2.1.0-1+debug_iphoneos-arm64.deb
-Size: 331162
-MD5sum: 818d57add81957b1bd54ee35473685cf
-SHA1: 2968e7bd7e984db85f67d2d242d5031f4836552b
-SHA256: cd6e7a02733477a44be1f2b1f41079dfde9caa50fc3efdd7ce535fbc7b069016
+Filename: debs/com.pala.safari27_2.5.0_iphoneos-arm64.deb
+Size: 272218
+MD5sum: 66fcc500437abdc7db01bf3252ab4753
+SHA1: da5e642b5a93981888e1cf99c4a8d589c0f6fac1
+SHA256: ec2cdec032872f2034e716f0d27f6033cbbcaeea048618b7b0e1ea33913a00ae
 Section: Tweaks
 Description: Safari de iOS 27 (busqueda compacta / abajo / arriba) para iOS 16 rootless, con Liquid Glass propio en Metal.
 Author: Pala
