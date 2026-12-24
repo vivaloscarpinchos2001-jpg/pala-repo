@@ -1,17 +1,9 @@
-Origin: Pala Repo
-Label: Pala Repo
-Suite: stable
-Version: 1.0
-Codename: pala
-Architectures: iphoneos-arm iphoneos-arm64 iphoneos-arm64e
-Components: main
-Description: Tweaks, temas y utilidades para tu iPhone con jailbreak.
 MD5Sum:
- 05c1b32a6e0c55f29cf5b28d1345e1b8 2828 Packages
- fd98451d712c5307deb2c4ea1188b79f 1241 Packages.gz
+ d7da3bf90837548c568ef4e726cc9b39 2812 Packages
+ 303b9cc40a1a47a04d066f61d44677b9 1231 Packages.gz
 SHA1:
- 650e2adc5a8d77a8cc2ce4eac03efac23baad622 2828 Packages
- ba69db1177627078934c025de253b21818dee16d 1241 Packages.gz
+ be9f4724bef634eb066b317561bd6ad5317453aa 2812 Packages
+ 7c2e8c1f3ece0ac7e80e3149b6d0b865ee017046 1231 Packages.gz
 SHA256:
- a228a58eb6d7a8559a58db76e5138c262b5dd893482c137f508986f4ab07c6ab 2828 Packages
- c16b92781c57b361c7e3c5c6f2d78fd05c509337f4b68a8d0a89773924eae5fe 1241 Packages.gz
+ 7e37ecdb9e16aac47d4ad2066e7e104d689ec9e7de13955da891432a6651c98b 2812 Packages
+ 66195c43211e6e1ee0f85b5c3fb09dac04b1b5cd9c7373bbc6b740d32afdac46 1231 Packages.gz
