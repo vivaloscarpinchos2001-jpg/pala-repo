@@ -1,3 +1,11 @@
+Origin: Pala Repo
+Label: Pala Repo
+Suite: stable
+Version: 1.0
+Codename: pala
+Architectures: iphoneos-arm iphoneos-arm64 iphoneos-arm64e
+Components: main
+Description: Tweaks, temas y utilidades para tu iPhone con jailbreak.
 MD5Sum:
  d7da3bf90837548c568ef4e726cc9b39 2812 Packages
  303b9cc40a1a47a04d066f61d44677b9 1231 Packages.gz
